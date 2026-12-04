@@ -518,9 +518,9 @@ dialog.lb::backdrop{background:rgba(10,24,34,.96)}
     <h2 id="t-how" class="display">Cómo comprar</h2>
     <ol>
       <li><div><b>Armá tu pedido</b><span>Elegí tu eFoil o tus repuestos y envialo por WhatsApp. El mínimo por pedido es USD 5.000; cualquier eFoil ya lo supera.</span></div></li>
-      <li><div><b>Confirmamos y pagás la seña</b><span>Revisamos disponibilidad y abonás el 50 % del total.</span></div></li>
+      <li><div><b>Confirmamos y pagás la seña</b><span>Revisamos disponibilidad y abonás el 15 % del total.</span></div></li>
       <li><div><b>Importamos tu equipo</b><span>Te avisamos en cada etapa del envío.</span></div></li>
-      <li><div><b>Lo recibís</b><span>Pagás el 50 % restante contra entrega.</span></div></li>
+      <li><div><b>Lo recibís</b><span>Pagás el 85 % restante contra entrega.</span></div></li>
     </ol>
   </div>
 </section>
@@ -533,7 +533,7 @@ dialog.lb::backdrop{background:rgba(10,24,34,.96)}
     <details><summary>¿Qué batería trae cada equipo?</summary><p>Todos los LIFT5 y LIFT5 F vienen con la batería Gen5 Full Range (2,2 kWh), de hasta 90 minutos a máxima potencia. El LIFTX usa su propia batería, más liviana, de hasta 45 minutos.</p></details>
     <details><summary>¿LIFT5 o LIFTX?</summary><p>El LIFT5 es más estable y tiene más autonomía: ideal para la mayoría y para compartir. El LIFTX es unos 10 kg más liviano y se siente como un foil de surf: para quien ya tiene experiencia y busca sensaciones. Si es tu primer eFoil, mirá el LIFT5 F.</p></details>
     <details><summary>¿Hay compra mínima?</summary><p>Sí, USD 5.000 por pedido. Cualquier eFoil ya la supera; si solo comprás repuestos, combiná varios en el mismo pedido.</p></details>
-    <details><summary>¿Cómo se paga?</summary><p>50 % de seña al confirmar el pedido y 50 % contra entrega.</p></details>
+    <details><summary>¿Cómo se paga?</summary><p>15 % de seña al confirmar el pedido y el resto contra entrega.</p></details>
   </div>
 </section>
 </main>
@@ -733,12 +733,12 @@ function update(){
   document.getElementById("meter").style.width = Math.min(100, t / MIN * 100) + "%";
   const ok = t >= MIN;
   document.getElementById("sendBtn").disabled = !ok;
-  document.getElementById("cartMsg").textContent = ok ? `Seña del 50 %: ${fmt(t / 2)}. El resto, contra entrega.` : `Te faltan ${fmt(MIN - t)} para llegar al mínimo de USD 5.000 por pedido.`;
+  document.getElementById("cartMsg").textContent = ok ? `Seña del 15 %: ${fmt(Math.round(t * 0.15))}. El resto, contra entrega.` : `Te faltan ${fmt(MIN - t)} para llegar al mínimo de USD 5.000 por pedido.`;
   document.getElementById("cartDetail").innerHTML = Object.entries(cart).map(([id, q]) =>
     `<div class="line item-line"><span>${q} × ${esc(label(id))}</span><span>${fmt(ITEMS[id].price * q)}</span><button class="rm" data-remove="${id}" aria-label="Quitar del pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join("") +
     `<div class="line sum"><span>Total</span><span>${fmt(t)}</span></div>
-     <div class="line dim"><span>Seña (50 %)</span><span>${fmt(t / 2)}</span></div>
-     <div class="line dim"><span>Contra entrega (50 %)</span><span>${fmt(t / 2)}</span></div>
+     <div class="line dim"><span>Seña (15 %)</span><span>${fmt(Math.round(t * 0.15))}</span></div>
+     <div class="line dim"><span>Contra entrega (85 %)</span><span>${fmt(t - Math.round(t * 0.15))}</span></div>
      <div class="dest" role="radiogroup" aria-label="Destino del envío"><span>Envío a</span>
        <label><input type="radio" name="dest" value="Argentina" ${dest === "Argentina" ? "checked" : ""}> Argentina</label>
        <label><input type="radio" name="dest" value="Uruguay" ${dest === "Uruguay" ? "checked" : ""}> Uruguay</label></div>
@@ -788,7 +788,7 @@ function change(id, d){ cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delet
 function send(){
   const t = total();
   const lines = Object.entries(cart).map(([id, q]) => `• ${q} × ${label(id)} — ${fmt(ITEMS[id].price * q)}`);
-  const msg = ["¡Hola Lift Argentina! Quiero hacer este pedido:", "", ...lines, "", `Total: ${fmt(t)}`, `Seña 50 %: ${fmt(t / 2)}`, `Envío a: ${dest}`].join("\n");
+  const msg = ["¡Hola Lift Argentina! Quiero hacer este pedido:", "", ...lines, "", `Total: ${fmt(t)}`, `Seña 15 %: ${fmt(Math.round(t * 0.15))}`, `Envío a: ${dest}`].join("\n");
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 
